@@ -1,0 +1,9 @@
+{
+    "baseGlyphs": [],
+    "rules": [
+        {
+            "input": ["time", "time"],
+            "outputs": ["timeperiod"]
+        }
+    ]
+}

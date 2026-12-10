@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message From Aliens</title>
+    <style>
+        @font-face {
+            font-family: "Message From Aliens";
+            src: url("MessageFromAliens-VF.ttf") format("truetype");
+            font-weight: 100 900;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 16px;
+            background: #000;
+            color: #fff;
+            font-family: "Message From Aliens", Arial, sans-serif;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            text-align: center;
+        }
+
+        .key-output {
+            margin-bottom: 24px;
+        }
+
+        .output-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .typed-output {
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 4px;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #777;
+            border-radius: 6px;
+            background: #111;
+            color: #fff;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .output-glyph {
+            font-size: 32px;
+            line-height: 1.2;
+        }
+
+        .output-sprite {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+        }
+
+        .combo-choices {
+            margin: 8px 0 24px;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #111;
+        }
+
+        .combo-choices[hidden] {
+            display: none;
+        }
+
+        .combo-hint {
+            margin: 0 0 8px;
+            color: #bbb;
+            font: 13px Arial, sans-serif;
+        }
+
+        .combo-choice-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .combo-choice {
+            display: flex;
+            min-width: 90px;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 6px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            color: #fff;
+            font: 12px Arial, sans-serif;
+        }
+
+        .combo-choice.is-selected {
+            border-color: #fff;
+            background: #292929;
+        }
+
+        .combo-builder {
+            margin: 0 0 24px;
+            padding: 16px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #111;
+        }
+
+        .combo-builder h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+        }
+
+        .random-glyph-preview {
+            display: flex;
+            min-height: 64px;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #bbb;
+            font: 14px Arial, sans-serif;
+        }
+
+        .random-glyph-sprite {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+        }
+
+        .combo-builder.is-active {
+            border-color: #fff;
+        }
+
+        .combo-input-preview {
+            display: flex;
+            min-height: 52px;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #777;
+            border-radius: 6px;
+            background: #000;
+            color: #fff;
+            font: 14px Arial, sans-serif;
+        }
+
+        .combo-input-glyph {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+        }
+
+        .combo-input-empty {
+            color: #bbb;
+        }
+
+        .combo-builder-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .combo-manager {
+            margin-top: 12px;
+            padding: 12px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #080808;
+        }
+
+        .combo-manager[hidden] {
+            display: none;
+        }
+
+        .combo-manager-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .combo-manager-item {
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            font: 13px Arial, sans-serif;
+        }
+
+        .combo-manager-summary,
+        .combo-manager-actions,
+        .combo-manager-symbol-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .combo-manager-summary {
+            justify-content: space-between;
+        }
+
+        .combo-manager-form {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .combo-manager-form fieldset {
+            display: grid;
+            gap: 6px;
+            border: 1px solid #555;
+        }
+
+        .combo-manager-symbol-row select {
+            min-width: 220px;
+            max-width: 100%;
+        }
+
+        #combo-manager-status {
+            margin: 8px 0 0;
+            color: #bbb;
+            font: 13px Arial, sans-serif;
+        }
+
+        #combo-builder-status {
+            margin: 10px 0 0;
+            color: #bbb;
+            font: 13px Arial, sans-serif;
+        }
+
+        .combo-choice-sprite {
+            width: 40px;
+            height: 40px;
+        }
+
+        .glyph-sprite {
+            display: block;
+            background-image: url("spritesheet.png");
+            background-repeat: no-repeat;
+        }
+
+        .key-glyph-sprite {
+            width: 34px;
+            height: 34px;
+            margin: auto;
+        }
+
+        #glyph-picker {
+            width: min(960px, calc(100vw - 32px));
+            max-height: 90vh;
+            padding: 20px;
+            border: 1px solid #777;
+            border-radius: 10px;
+            background: #111;
+            color: #fff;
+        }
+
+        #glyph-picker::backdrop {
+            background: rgb(0 0 0 / 75%);
+        }
+
+        .picker-header,
+        .picker-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .picker-header h2 {
+            margin: 0 0 4px;
+        }
+
+        .picker-header p,
+        #glyph-count {
+            margin: 0 0 12px;
+            color: #bbb;
+        }
+
+        #glyph-search {
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border: 1px solid #777;
+            border-radius: 6px;
+            background: #000;
+            color: #fff;
+            font: 16px Arial, sans-serif;
+        }
+
+        .definition-import {
+            margin: 12px 0;
+            padding: 12px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            font: 13px Arial, sans-serif;
+        }
+
+        .definition-import p {
+            margin: 8px 0 0;
+            color: #bbb;
+        }
+
+        #definition-file {
+            display: block;
+            max-width: 100%;
+            margin-top: 8px;
+            color: #fff;
+        }
+
+        #definition-search-scope {
+            margin: 8px 0;
+            padding: 6px;
+            background: #000;
+            color: #fff;
+        }
+
+        .glyph-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+            gap: 8px;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .glyph-option {
+            display: flex;
+            min-width: 0;
+            min-height: 116px;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 4px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .glyph-option[hidden] {
+            display: none;
+        }
+
+        .glyph-option:hover,
+        .glyph-option:focus-visible {
+            border-color: #fff;
+            background: #292929;
+        }
+
+        .glyph-option .glyph-sprite {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+        }
+
+        .glyph-option-name {
+            width: 100%;
+            overflow-wrap: anywhere;
+            font: 12px Arial, sans-serif;
+            text-align: center;
+        }
+
+        .glyph-option-alias {
+            width: 100%;
+            overflow-wrap: anywhere;
+            color: #bbb;
+            font: 10px Arial, sans-serif;
+            text-align: center;
+        }
+
+        .glyph-option-definition {
+            width: 100%;
+            overflow-wrap: anywhere;
+            color: #9ed5ff;
+            font: 11px Arial, sans-serif;
+            text-align: center;
+        }
+
+        .glyph-option-code {
+            color: #bbb;
+            font: 10px Consolas, monospace;
+        }
+
+        .keyboard {
+            display: grid;
+            gap: 8px;
+            padding: 16px;
+            border: 1px solid #444;
+            border-radius: 12px;
+            background: #111;
+        }
+
+        .keyboard-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+            color: #bbb;
+            font: 13px Arial, sans-serif;
+        }
+
+        .key-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .key {
+            flex: 1 1 0;
+            min-width: 0;
+            height: 52px;
+            padding: 4px;
+            border: 1px solid #777;
+            border-radius: 6px;
+            background: #000;
+            box-shadow: 0 2px 0 #555;
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .key:hover {
+            background: #292929;
+        }
+
+        .key:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        .key:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        .key.wide {
+            flex: 1.6 1 0;
+        }
+
+        .key.extra-wide {
+            flex: 2.2 1 0;
+        }
+
+        .key.space {
+            flex: 5 1 0;
+        }
+
+        .arrow-cluster {
+            display: grid;
+            grid-template-columns: repeat(3, 32px);
+            grid-template-rows: repeat(2, 24px);
+            gap: 2px;
+            flex: 0 0 auto;
+        }
+
+        .key.arrow {
+            width: auto;
+            height: auto;
+            min-width: 0;
+            padding: 0;
+        }
+
+        .arrow-cluster .key:nth-child(1) {
+            grid-area: 1 / 2;
+        }
+
+        .arrow-cluster .key:nth-child(2) {
+            grid-area: 2 / 1;
+        }
+
+        .arrow-cluster .key:nth-child(3) {
+            grid-area: 2 / 2;
+        }
+
+        .arrow-cluster .key:nth-child(4) {
+            grid-area: 2 / 3;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 24px 8px;
+            }
+
+            .keyboard {
+                gap: 5px;
+                padding: 8px 5px;
+            }
+
+            .keyboard-toolbar {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+
+            .key-row {
+                gap: 3px;
+            }
+
+            .key {
+                height: 42px;
+                padding: 2px;
+                font-size: 11px;
+            }
+
+            .arrow-cluster {
+                grid-template-columns: repeat(3, 25px);
+                grid-template-rows: repeat(2, 20px);
+                gap: 1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main id="app">
+        <h1>Message From Aliens</h1>
+        <section class="key-output">
+            <div class="output-header">
+                <strong>Output</strong>
+                <button id="clear-output" type="button">Clear</button>
+            </div>
+            <div id="typed-output" class="typed-output" role="log" aria-label="Typed alien symbols"
+                aria-live="polite" tabindex="0"></div>
+            <div id="combo-choices" class="combo-choices" aria-live="polite" hidden></div>
+        </section>
+        <section class="combo-builder" aria-labelledby="combo-builder-title">
+            <h2 id="combo-builder-title">Create a combo</h2>
+            <button id="random-glyph" type="button">Show random glyph</button>
+            <div id="random-glyph-preview" class="random-glyph-preview" aria-live="polite">
+                Choose a random glyph to begin.
+            </div>
+            <p>Use the glyph keyboard below to enter the combo. Press Enter to save and draw the next random glyph; leave it blank for a base composition. Backspace removes the last glyph.</p>
+            <div id="combo-input-preview" class="combo-input-preview" aria-label="Combo input glyphs">
+                <span class="combo-input-empty">No glyphs yet</span>
+            </div>
+            <div class="combo-builder-actions">
+                <button id="save-combo" type="button">Save current combo</button>
+                <button id="download-combos" type="button">Download combos.json</button>
+                <button id="manage-combos" type="button" aria-expanded="false">View / edit combos</button>
+            </div>
+            <section id="combo-manager" class="combo-manager" aria-label="Saved combos" hidden>
+                <div id="combo-manager-list" class="combo-manager-list"></div>
+                <p id="combo-manager-status" role="status"></p>
+            </section>
+            <p id="combo-builder-status" role="status">Show a random glyph to start composing.</p>
+        </section>
+        <div class="keyboard-toolbar">
+            <button id="export-key-layout" type="button">Export key layout</button>
+            <span>Download your current mappings as key_glyphs.json.</span>
+        </div>
+        <div class="keyboard" aria-label="Keyboard">
+            <div class="key-row">
+                <button class="key">`</button><button class="key">1</button><button class="key">2</button><button
+                    class="key">3</button><button class="key">4</button><button class="key">5</button><button
+                    class="key">6</button><button class="key">7</button><button class="key">8</button><button
+                    class="key">9</button><button class="key">0</button><button class="key">-</button><button
+                    class="key">=</button><button class="key wide">Backspace</button>
+            </div>
+            <div class="key-row">
+                <button class="key wide">Tab</button><button class="key">Q</button><button class="key">W</button><button
+                    class="key">E</button><button class="key">R</button><button class="key">T</button><button
+                    class="key">Y</button><button class="key">U</button><button class="key">I</button><button
+                    class="key">O</button><button class="key">P</button><button class="key">[</button><button
+                    class="key">]</button><button class="key wide">\</button>
+            </div>
+            <div class="key-row">
+                <button class="key extra-wide">Caps Lock</button><button class="key">A</button><button
+                    class="key">S</button><button class="key">D</button><button class="key">F</button><button
+                    class="key">G</button><button class="key">H</button><button class="key">J</button><button
+                    class="key">K</button><button class="key">L</button><button class="key">;</button><button
+                    class="key">'</button><button class="key extra-wide">Enter</button>
+            </div>
+            <div class="key-row">
+                <button class="key extra-wide">Shift</button><button class="key">Z</button><button
+                    class="key">X</button><button class="key">C</button><button class="key">V</button><button
+                    class="key">B</button><button class="key">N</button><button class="key">M</button><button
+                    class="key">,</button><button class="key">.</button><button class="key">/</button><button
+                    class="key extra-wide">Shift</button>
+            </div>
+            <div class="key-row">
+                <button class="key wide">Ctrl</button><button class="key wide">⊞</button><button
+                    class="key wide">Alt</button><button class="key space" aria-label="Space"></button><button
+                    class="key wide">Alt</button><button class="key wide">Menu</button><button
+                    class="key wide">Ctrl</button>
+                <div class="arrow-cluster" aria-label="Arrow keys">
+                    <button class="key arrow" aria-label="Up arrow">↑</button><button class="key arrow"
+                        aria-label="Left arrow">←</button><button class="key arrow"
+                        aria-label="Down arrow">↓</button><button class="key arrow" aria-label="Right arrow">→</button>
+                </div>
+            </div>
+        </div>
+        <dialog id="glyph-picker" aria-labelledby="glyph-picker-title">
+            <div class="picker-header">
+                <div>
+                    <h2 id="glyph-picker-title">Choose a symbol</h2>
+                    <p id="glyph-picker-key"></p>
+                </div>
+                <button id="close-glyph-picker" type="button">Close</button>
+            </div>
+                <div class="definition-import">
+                    <label for="definition-file">Import your save (.sav or .json)</label>
+                    <input id="definition-file" type="file" accept=".sav,.json,application/json,application/octet-stream">
+                    <button id="clear-imported-definitions" type="button" disabled>Clear imported definitions</button>
+                    <p>Encrypted .sav files are decrypted locally in this browser.</p>
+                    <p id="definition-import-status" role="status">No save definitions imported.</p>
+                </div>
+                <label for="definition-search-scope">Search in</label>
+                <select id="definition-search-scope" disabled>
+                    <option value="all">All symbol names and metadata</option>
+                    <option value="definitions">My imported definitions</option>
+                </select>
+            <label for="glyph-search">Search terms (your definitions when selected)</label>
+            <input id="glyph-search" type="search" autocomplete="off" spellcheck="false">
+            <p id="glyph-count" role="status"></p>
+            <p id="glyph-picker-status" role="status"></p>
+            <div id="glyph-list" class="glyph-grid"></div>
+            <div class="picker-footer">
+                <span>Right-click a key to edit its current layer. Turn Caps Lock on first for Shift/Caps Lock.</span>
+                <button id="reset-key-mappings" type="button">Reset key mappings</button>
+            </div>
+        </dialog>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
