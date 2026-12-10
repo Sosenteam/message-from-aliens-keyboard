@@ -1,9 +1,111 @@
 {
-    "baseGlyphs": [],
     "rules": [
         {
-            "input": ["time", "time"],
-            "outputs": ["timeperiod"]
+            "input": [
+                "time",
+                "time"
+            ],
+            "outputs": [
+                "timeperiod"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "person",
+                "hand"
+            ],
+            "outputs": [
+                "rest"
+            ]
+        },
+        {
+            "input": [
+                "tree",
+                "object"
+            ],
+            "outputs": [
+                "wood"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "yes",
+                "hand"
+            ],
+            "outputs": [
+                "complete"
+            ]
+        },
+        {
+            "input": [
+                "small",
+                "small",
+                "small",
+                "small"
+            ],
+            "outputs": [
+                "infsmall"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "no",
+                "anti"
+            ],
+            "outputs": [
+                "fill"
+            ]
+        },
+        {
+            "input": [
+                "group",
+                "different"
+            ],
+            "outputs": [
+                "other"
+            ]
+        },
+        {
+            "input": [
+                "time",
+                "anti"
+            ],
+            "outputs": [
+                "die"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "think"
+            ],
+            "outputs": [
+                "word"
+            ]
+        },
+        {
+            "input": [
+                "weapon",
+                "weapon"
+            ],
+            "outputs": [
+                "fight"
+            ]
+        },
+        {
+            "input": [
+                "weapon",
+                "weapon",
+                "weapon",
+                "weapon"
+            ],
+            "outputs": [
+                "war"
+            ]
         }
-    ]
+    ],
+    "baseGlyphs": []
 }

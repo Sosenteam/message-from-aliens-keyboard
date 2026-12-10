@@ -26,7 +26,7 @@
         }
 
         main {
-            max-width: 900px;
+            max-width: 1040px;
             margin: 0 auto;
         }
 
@@ -62,14 +62,14 @@
         }
 
         .output-glyph {
-            font-size: 32px;
+            font-size: 40px;
             line-height: 1.2;
         }
 
         .output-sprite {
-            width: 36px;
-            height: 36px;
-            flex: 0 0 36px;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
         }
 
         .combo-choices {
@@ -125,6 +125,15 @@
         .combo-builder h2 {
             margin: 0 0 12px;
             font-size: 18px;
+        }
+
+        .combo-builder > summary {
+            cursor: pointer;
+        }
+
+        .combo-builder > summary h2 {
+            display: inline-block;
+            margin: 0;
         }
 
         .random-glyph-preview {
@@ -257,9 +266,33 @@
         }
 
         .key-glyph-sprite {
-            width: 34px;
-            height: 34px;
+            width: 42px;
+            height: 42px;
             margin: auto;
+            flex: 0 0 42px;
+        }
+
+        .key-glyph-text {
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        .key.has-save-translation .key-glyph-text {
+            font-size: 21px;
+        }
+
+        .key.has-save-translation .key-glyph-sprite {
+            flex-basis: 30px;
+        }
+
+        .key-save-translation {
+            max-width: 100%;
+            max-height: 18px;
+            overflow: hidden;
+            color: #b9dfff;
+            font: 9px/1.05 Arial, sans-serif;
+            overflow-wrap: anywhere;
+            text-align: center;
         }
 
         #glyph-picker {
@@ -419,6 +452,12 @@
             font: 13px Arial, sans-serif;
         }
 
+        .translation-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         .key-row {
             display: flex;
             align-items: center;
@@ -427,9 +466,13 @@
         }
 
         .key {
+            display: flex;
             flex: 1 1 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             min-width: 0;
-            height: 52px;
+            height: 60px;
             padding: 4px;
             border: 1px solid #777;
             border-radius: 6px;
@@ -437,8 +480,10 @@
             box-shadow: 0 2px 0 #555;
             color: #fff;
             font: inherit;
-            font-size: 14px;
+            font-size: 16px;
             cursor: pointer;
+            gap: 1px;
+            text-align: center;
         }
 
         .key:hover {
@@ -518,9 +563,32 @@
             }
 
             .key {
-                height: 42px;
+                height: 48px;
                 padding: 2px;
-                font-size: 11px;
+                font-size: 12px;
+            }
+
+            .key-glyph-sprite {
+                width: 24px;
+                height: 24px;
+                flex-basis: 24px;
+            }
+
+            .key.has-save-translation .key-glyph-sprite {
+                flex-basis: 20px;
+            }
+
+            .key-glyph-text {
+                font-size: 20px;
+            }
+
+            .key.has-save-translation .key-glyph-text {
+                font-size: 16px;
+            }
+
+            .key-save-translation {
+                max-height: 12px;
+                font-size: 8px;
             }
 
             .arrow-cluster {
@@ -544,13 +612,16 @@
                 aria-live="polite" tabindex="0"></div>
             <div id="combo-choices" class="combo-choices" aria-live="polite" hidden></div>
         </section>
-        <section class="combo-builder" aria-labelledby="combo-builder-title">
-            <h2 id="combo-builder-title">Create a combo</h2>
-            <button id="random-glyph" type="button">Show random glyph</button>
+        <details class="combo-builder" aria-labelledby="combo-builder-title">
+            <summary><h2 id="combo-builder-title">Create a combo</h2></summary>
+            <div class="combo-builder-actions">
+                <button id="random-glyph" type="button">Show random glyph</button>
+                <button id="choose-combo-target" type="button">Choose target glyph</button>
+            </div>
             <div id="random-glyph-preview" class="random-glyph-preview" aria-live="polite">
                 Choose a random glyph to begin.
             </div>
-            <p>Use the glyph keyboard below to enter the combo. Press Enter to save and draw the next random glyph; leave it blank for a base composition. Backspace removes the last glyph.</p>
+            <p>Choose a random target or pick one yourself, then use the glyph keyboard below to enter its combo. Press Enter to save and draw the next random glyph; leave it blank for a base composition. Backspace removes the last glyph.</p>
             <div id="combo-input-preview" class="combo-input-preview" aria-label="Combo input glyphs">
                 <span class="combo-input-empty">No glyphs yet</span>
             </div>
@@ -564,10 +635,13 @@
                 <p id="combo-manager-status" role="status"></p>
             </section>
             <p id="combo-builder-status" role="status">Show a random glyph to start composing.</p>
-        </section>
+        </details>
         <div class="keyboard-toolbar">
+            <label class="translation-toggle">
+                <input id="show-save-translations" type="checkbox" disabled>
+                Show save translations under glyphs
+            </label>
             <button id="export-key-layout" type="button">Export key layout</button>
-            <span>Download your current mappings as key_glyphs.json.</span>
         </div>
         <div class="keyboard" aria-label="Keyboard">
             <div class="key-row">

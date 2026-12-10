@@ -17,12 +17,14 @@ import comboConfig from './combos.json' with { type: 'json' };
     const comboManagerList = document.querySelector("#combo-manager-list");
     const comboManagerStatus = document.querySelector("#combo-manager-status");
     const randomGlyphButton = document.querySelector("#random-glyph");
+    const chooseComboTargetButton = document.querySelector("#choose-combo-target");
     const randomGlyphPreview = document.querySelector("#random-glyph-preview");
     const saveComboButton = document.querySelector("#save-combo");
     const downloadCombosButton = document.querySelector("#download-combos");
     const exportKeyLayoutButton = document.querySelector("#export-key-layout");
     const glyphSearch = document.querySelector("#glyph-search");
     const glyphCount = document.querySelector("#glyph-count");
+    const showSaveTranslations = document.querySelector("#show-save-translations");
     const definitionFile = document.querySelector("#definition-file");
     const definitionSearchScope = document.querySelector("#definition-search-scope");
     const definitionImportStatus = document.querySelector("#definition-import-status");
@@ -33,9 +35,10 @@ import comboConfig from './combos.json' with { type: 'json' };
 
     if (!keyboard || !output || !picker || !glyphList || !comboChoices || !comboBuilder ||
         !comboInputPreview || !comboBuilderStatus || !comboManagerButton || !comboManager ||
-        !comboManagerList || !comboManagerStatus || !randomGlyphButton || !randomGlyphPreview ||
+        !comboManagerList || !comboManagerStatus || !randomGlyphButton ||
+        !chooseComboTargetButton || !randomGlyphPreview ||
         !saveComboButton || !downloadCombosButton || !exportKeyLayoutButton || !glyphSearch || !glyphCount ||
-        !definitionFile || !definitionSearchScope || !definitionImportStatus ||
+        !showSaveTranslations || !definitionFile || !definitionSearchScope || !definitionImportStatus ||
         !clearImportedDefinitionsButton ||
         !pickerKey || !pickerStatus) return;
 
@@ -62,6 +65,8 @@ import comboConfig from './combos.json' with { type: 'json' };
     const sheetRows = Math.max(...glyphs.map(glyph => glyph.row)) + 1;
     const storageKey = "message-from-aliens-keyboard.assignments";
     let activeKey = null;
+    let pickerPurpose = "key";
+    let pickerPreviousSearchScope = null;
     let capsLock = false;
     let virtualShift = false;
     let customAssignments = new Map();
@@ -147,6 +152,8 @@ import comboConfig from './combos.json' with { type: 'json' };
         const hasDefinitions = Object.keys(importedDefinitions).length > 0;
         definitionSearchScope.disabled = !hasDefinitions;
         clearImportedDefinitionsButton.disabled = !hasDefinitions;
+        showSaveTranslations.disabled = !hasDefinitions;
+        if (!hasDefinitions) showSaveTranslations.checked = false;
         definitionSearchScope.value = hasDefinitions ? "definitions" : "all";
     };
     updateDefinitionControls();
@@ -369,6 +376,7 @@ import comboConfig from './combos.json' with { type: 'json' };
         renderComboInput();
     };
     const showNextRandomGlyph = () => {
+        comboBuilder.open = true;
         if (pendingWord.length) commitWord();
         const availableGlyphs = selectedRandomGlyph && glyphs.length > 1
             ? glyphs.filter(glyph => glyphIdentity(glyph) !== glyphIdentity(selectedRandomGlyph))
@@ -811,19 +819,34 @@ import comboConfig from './combos.json' with { type: 'json' };
         key.replaceChildren();
 
         const glyph = getKeyEntry(key, character, layer);
+        const translation = glyph ? importedDefinitions[glyph.name] : "";
+        const visibleTranslation = showSaveTranslations.checked ? translation : "";
+        key.classList.toggle("has-save-translation", Boolean(visibleTranslation));
         if (glyph?.unicode) {
-            key.textContent = String.fromCodePoint(Number.parseInt(glyph.unicode.slice(2), 16));
-            key.setAttribute("aria-label", `${key.dataset.base}: ${glyph.name}`);
+            const preview = document.createElement("span");
+            preview.className = "key-glyph-text";
+            preview.textContent = String.fromCodePoint(Number.parseInt(glyph.unicode.slice(2), 16));
+            key.append(preview);
+            key.setAttribute("aria-label", `${key.dataset.base}: ${glyph.name}${visibleTranslation ? `, ${visibleTranslation}` : ""}`);
         } else if (glyph && Number.isInteger(glyph.col) && Number.isInteger(glyph.row)) {
             const preview = document.createElement("span");
             preview.className = "glyph-sprite key-glyph-sprite";
             preview.setAttribute("aria-hidden", "true");
-            setSpriteBackground(preview, glyph, 34);
+            const compact = window.matchMedia("(max-width: 600px)").matches;
+            const size = visibleTranslation ? (compact ? 20 : 30) : (compact ? 24 : 42);
+            setSpriteBackground(preview, glyph, size);
             key.append(preview);
-            key.setAttribute("aria-label", `${key.dataset.base}: ${glyph.name}`);
+            key.setAttribute("aria-label", `${key.dataset.base}: ${glyph.name}${visibleTranslation ? `, ${visibleTranslation}` : ""}`);
         } else {
             key.textContent = character;
             key.setAttribute("aria-label", key.dataset.originalAriaLabel);
+        }
+        if (visibleTranslation) {
+            const label = document.createElement("span");
+            label.className = "key-save-translation";
+            label.textContent = visibleTranslation;
+            label.title = visibleTranslation;
+            key.append(label);
         }
     };
     const showKeyLabels = (shiftDown = false) => {
@@ -913,6 +936,7 @@ import comboConfig from './combos.json' with { type: 'json' };
             importedDefinitions = definitions;
             importedDefinitionFileName = file.name;
             updateDefinitionControls();
+            showKeyLabels();
             definitionSearchScope.value = "definitions";
             filterGlyphs();
 
@@ -983,7 +1007,28 @@ import comboConfig from './combos.json' with { type: 'json' };
         window.setTimeout(() => URL.revokeObjectURL(url), 0);
         pickerStatus.textContent = "Downloaded key_glyphs.json. Replace the project file to use this layout as the default.";
     };
+    const restorePickerMode = () => {
+        if (pickerPurpose === "combo-target" && pickerPreviousSearchScope !== null) {
+            definitionSearchScope.value = pickerPreviousSearchScope;
+            filterGlyphs();
+        }
+        pickerPurpose = "key";
+        pickerPreviousSearchScope = null;
+    };
     const assignGlyph = glyph => {
+        if (pickerPurpose === "combo-target") {
+            if (!comboBuilderActive) comboInputGlyphs = [];
+            selectedRandomGlyph = glyph;
+            comboBuilderActive = true;
+            comboBuilder.open = true;
+            comboBuilder.classList.add("is-active");
+            renderRandomGlyph(glyph);
+            renderComboInput();
+            comboBuilderStatus.textContent = `Selected ${glyph.name}. Use the glyph keyboard to enter its combo; press Enter to save and continue.`;
+            restorePickerMode();
+            picker.close();
+            return;
+        }
         if (!activeKey) return;
 
         const nextAssignments = new Map(customAssignments);
@@ -1000,6 +1045,17 @@ import comboConfig from './combos.json' with { type: 'json' };
         pickerStatus.textContent = `Assigned "${glyph.name}" to ${activeKey.dataset.base} (${layerName}). Saved in this browser.`;
         picker.close();
         activeKey.focus();
+    };
+    const openComboTargetPicker = () => {
+        pickerPurpose = "combo-target";
+        pickerPreviousSearchScope = definitionSearchScope.value;
+        definitionSearchScope.value = "all";
+        pickerKey.textContent = "Choose the result glyph for this combo";
+        pickerStatus.textContent = "";
+        glyphSearch.value = "";
+        filterGlyphs();
+        picker.showModal();
+        glyphSearch.focus();
     };
     const makeGlyphOption = glyph => {
         const option = document.createElement("button");
@@ -1085,6 +1141,8 @@ import comboConfig from './combos.json' with { type: 'json' };
 
         key.addEventListener("contextmenu", event => {
             event.preventDefault();
+            pickerPurpose = "key";
+            pickerPreviousSearchScope = null;
             activeKey = key;
             activeLayer = key.dataset.inputLayer || "normal";
             const layerName = activeLayer === "shifted" ? "Shift/Caps Lock" : "normal";
@@ -1102,6 +1160,7 @@ import comboConfig from './combos.json' with { type: 'json' };
     filterGlyphs();
 
     document.querySelector("#close-glyph-picker").addEventListener("click", () => picker.close());
+    picker.addEventListener("close", restorePickerMode);
     document.querySelector("#clear-output").addEventListener("click", () => {
         committedOutput = [];
         pendingWord = [];
@@ -1109,6 +1168,7 @@ import comboConfig from './combos.json' with { type: 'json' };
         renderOutput();
     });
     randomGlyphButton.addEventListener("click", showNextRandomGlyph);
+    chooseComboTargetButton.addEventListener("click", openComboTargetPicker);
     saveComboButton.addEventListener("click", saveRandomGlyphComposition);
     downloadCombosButton.addEventListener("click", downloadComboConfig);
     exportKeyLayoutButton.addEventListener("click", downloadKeyLayout);
@@ -1123,12 +1183,14 @@ import comboConfig from './combos.json' with { type: 'json' };
         if (saved) pickerStatus.textContent = "Custom key mappings reset.";
     });
     glyphSearch.addEventListener("input", filterGlyphs);
+    showSaveTranslations.addEventListener("change", () => showKeyLabels());
     definitionFile.addEventListener("change", importDefinitionFile);
     definitionSearchScope.addEventListener("change", filterGlyphs);
     clearImportedDefinitionsButton.addEventListener("click", () => {
         importedDefinitions = {};
         importedDefinitionFileName = "";
         updateDefinitionControls();
+        showKeyLabels();
         filterGlyphs();
         try {
             localStorage.removeItem(definitionStorageKey);
