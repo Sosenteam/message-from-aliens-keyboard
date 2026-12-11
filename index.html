@@ -16,6 +16,30 @@
             box-sizing: border-box;
         }
 
+        button:not(.key):not(.glyph-option) {
+            padding: 6px 12px;
+            border: 1px solid #777;
+            border-radius: 6px;
+            background: #000;
+            color: #fff;
+            font: 14px Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        button:not(.key):not(.glyph-option):hover {
+            background: #292929;
+        }
+
+        button:not(.key):not(.glyph-option):focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        button:not(.key):not(.glyph-option):disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
@@ -70,6 +94,12 @@
             width: 42px;
             height: 42px;
             flex: 0 0 42px;
+        }
+
+        .output-space {
+            width: 12px;
+            height: 1px;
+            flex: 0 0 12px;
         }
 
         .combo-choices {
@@ -144,6 +174,12 @@
             margin-bottom: 12px;
             color: #bbb;
             font: 14px Arial, sans-serif;
+        }
+
+        .random-glyph-progress {
+            margin: -4px 0 12px;
+            color: #aaa;
+            font: 12px Arial, sans-serif;
         }
 
         .random-glyph-sprite {
@@ -250,6 +286,12 @@
 
         #combo-builder-status {
             margin: 10px 0 0;
+            color: #bbb;
+            font: 13px Arial, sans-serif;
+        }
+
+        #combo-import-status {
+            margin: 8px 0 0;
             color: #bbb;
             font: 13px Arial, sans-serif;
         }
@@ -617,10 +659,12 @@
             <div class="combo-builder-actions">
                 <button id="random-glyph" type="button">Show random glyph</button>
                 <button id="choose-combo-target" type="button">Choose target glyph</button>
+                <button id="leave-combo-mode" type="button" hidden>Leave combo mode</button>
             </div>
             <div id="random-glyph-preview" class="random-glyph-preview" aria-live="polite">
                 Choose a random glyph to begin.
             </div>
+            <p id="random-glyph-progress" class="random-glyph-progress" role="status"></p>
             <p>Choose a random target or pick one yourself, then use the glyph keyboard below to enter its combo. Press Enter to save and draw the next random glyph; leave it blank for a base composition. Backspace removes the last glyph.</p>
             <div id="combo-input-preview" class="combo-input-preview" aria-label="Combo input glyphs">
                 <span class="combo-input-empty">No glyphs yet</span>
@@ -628,8 +672,11 @@
             <div class="combo-builder-actions">
                 <button id="save-combo" type="button">Save current combo</button>
                 <button id="download-combos" type="button">Download combos.json</button>
+                <button id="import-combos" type="button">Import and merge combos</button>
+                <input id="combo-import-file" type="file" accept=".json,application/json" hidden>
                 <button id="manage-combos" type="button" aria-expanded="false">View / edit combos</button>
             </div>
+            <p id="combo-import-status" role="status">Importing adds missing combos without replacing your existing ones.</p>
             <section id="combo-manager" class="combo-manager" aria-label="Saved combos" hidden>
                 <div id="combo-manager-list" class="combo-manager-list"></div>
                 <p id="combo-manager-status" role="status"></p>

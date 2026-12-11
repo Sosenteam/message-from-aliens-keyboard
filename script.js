@@ -18,9 +18,14 @@ import comboConfig from './combos.json' with { type: 'json' };
     const comboManagerStatus = document.querySelector("#combo-manager-status");
     const randomGlyphButton = document.querySelector("#random-glyph");
     const chooseComboTargetButton = document.querySelector("#choose-combo-target");
+    const leaveComboModeButton = document.querySelector("#leave-combo-mode");
     const randomGlyphPreview = document.querySelector("#random-glyph-preview");
+    const randomGlyphProgress = document.querySelector("#random-glyph-progress");
     const saveComboButton = document.querySelector("#save-combo");
     const downloadCombosButton = document.querySelector("#download-combos");
+    const importCombosButton = document.querySelector("#import-combos");
+    const comboImportFile = document.querySelector("#combo-import-file");
+    const comboImportStatus = document.querySelector("#combo-import-status");
     const exportKeyLayoutButton = document.querySelector("#export-key-layout");
     const glyphSearch = document.querySelector("#glyph-search");
     const glyphCount = document.querySelector("#glyph-count");
@@ -36,8 +41,9 @@ import comboConfig from './combos.json' with { type: 'json' };
     if (!keyboard || !output || !picker || !glyphList || !comboChoices || !comboBuilder ||
         !comboInputPreview || !comboBuilderStatus || !comboManagerButton || !comboManager ||
         !comboManagerList || !comboManagerStatus || !randomGlyphButton ||
-        !chooseComboTargetButton || !randomGlyphPreview ||
-        !saveComboButton || !downloadCombosButton || !exportKeyLayoutButton || !glyphSearch || !glyphCount ||
+        !chooseComboTargetButton || !leaveComboModeButton || !randomGlyphPreview || !randomGlyphProgress ||
+        !saveComboButton || !downloadCombosButton || !importCombosButton || !comboImportFile ||
+        !comboImportStatus || !exportKeyLayoutButton || !glyphSearch || !glyphCount ||
         !showSaveTranslations || !definitionFile || !definitionSearchScope || !definitionImportStatus ||
         !clearImportedDefinitionsButton ||
         !pickerKey || !pickerStatus) return;
@@ -193,7 +199,15 @@ import comboConfig from './combos.json' with { type: 'json' };
         }
         const merged = copyComboConfig(base);
         for (const glyph of additional.baseGlyphs || []) {
-            if (!merged.baseGlyphs.includes(glyph)) merged.baseGlyphs.push(glyph);
+            if (typeof glyph !== "string" || !getEntryForTarget(glyph)) {
+                throw new Error("Saved base compositions refer to an unknown symbol.");
+            }
+            const identity = glyphIdentity(getEntryForTarget(glyph));
+            if (!merged.baseGlyphs.some(target =>
+                glyphIdentity(getEntryForTarget(target)) === identity
+            )) {
+                merged.baseGlyphs.push(glyph);
+            }
         }
         for (const rule of additional.rules) {
             if (!rule || !Array.isArray(rule.input) || rule.input.length < 2 ||
@@ -206,20 +220,37 @@ import comboConfig from './combos.json' with { type: 'json' };
             if (ruleInputs.some(glyph => !glyph)) {
                 throw new Error("Saved combo rules refer to an unknown input symbol.");
             }
+            const ruleOutputs = rule.outputs.map(getEntryForTarget);
+            if (ruleOutputs.some(glyph => !glyph)) {
+                throw new Error("Saved combo rules refer to an unknown output symbol.");
+            }
             const key = comboKey(ruleInputs);
             const existing = merged.rules.find(candidate => {
                 const candidateInputs = candidate.input.map(getEntryForTarget);
                 return candidateInputs.every(Boolean) && comboKey(candidateInputs) === key;
             });
             if (!existing) {
+                const uniqueOutputs = [];
+                rule.outputs.forEach((target, index) => {
+                    if (!uniqueOutputs.some(existingTarget =>
+                        glyphIdentity(getEntryForTarget(existingTarget)) === glyphIdentity(ruleOutputs[index])
+                    )) {
+                        uniqueOutputs.push(target);
+                    }
+                });
                 merged.rules.push({
                     input: [...rule.input],
-                    outputs: [...rule.outputs]
+                    outputs: uniqueOutputs
                 });
             } else {
-                for (const target of rule.outputs) {
-                    if (!existing.outputs.includes(target)) existing.outputs.push(target);
-                }
+                rule.outputs.forEach((target, index) => {
+                    const identity = glyphIdentity(ruleOutputs[index]);
+                    if (!existing.outputs.some(existingTarget =>
+                        glyphIdentity(getEntryForTarget(existingTarget)) === identity
+                    )) {
+                        existing.outputs.push(target);
+                    }
+                });
             }
         }
         return merged;
@@ -231,6 +262,7 @@ import comboConfig from './combos.json' with { type: 'json' };
 
     let comboState = copyComboConfig(comboConfig);
     let comboStorageAvailable = true;
+    let upgradeSavedComboConfig = false;
     let savedComboConfig = null;
     try {
         savedComboConfig = localStorage.getItem(comboStorageKey);
@@ -241,14 +273,56 @@ import comboConfig from './combos.json' with { type: 'json' };
     }
     if (savedComboConfig) {
         const saved = JSON.parse(savedComboConfig);
-        comboState = saved.version === 2
-            ? copyComboConfig(saved)
-            : mergeComboConfigs(comboState, saved);
+        if (saved.version === 5) {
+            comboState = copyComboConfig(saved);
+        } else if (saved.version === 4) {
+            comboState = copyComboConfig(saved);
+            for (const rule of comboState.rules) {
+                if (rule.input.length > 1 &&
+                    rule.input.every(target => target === rule.input[0]) &&
+                    /^[1-6]$/.test(rule.input[0])) {
+                    rule.outputs = rule.outputs.filter(target => !/^[1-6]e-[1-5]$/.test(target));
+                }
+            }
+            const negativeRepetitionRules = comboConfig.rules.filter(rule =>
+                rule.input[0] === "negative" &&
+                rule.outputs.some(target => /^[1-6]e-[1-5]$/.test(target))
+            );
+            comboState = mergeComboConfigs(comboState, {
+                rules: negativeRepetitionRules,
+                baseGlyphs: []
+            });
+            upgradeSavedComboConfig = true;
+        } else if (saved.version === 3) {
+            const negativeRepetitionRules = comboConfig.rules.filter(rule =>
+                rule.input[0] === "negative" &&
+                rule.outputs.some(target => /^[1-6]e-[1-5]$/.test(target))
+            );
+            comboState = mergeComboConfigs(copyComboConfig(saved), {
+                rules: negativeRepetitionRules,
+                baseGlyphs: []
+            });
+            upgradeSavedComboConfig = true;
+        } else if (saved.version === 2) {
+            const repetitionRules = comboConfig.rules.filter(rule =>
+                rule.outputs.some(target => /^[1-6]e-?[1-5]$/.test(target))
+            );
+            comboState = mergeComboConfigs(copyComboConfig(saved), {
+                rules: repetitionRules,
+                baseGlyphs: []
+            });
+            upgradeSavedComboConfig = true;
+        } else {
+            comboState = mergeComboConfigs(comboState, saved);
+            upgradeSavedComboConfig = true;
+        }
     }
 
     const combosByInput = new Map();
+    const comboRules = [];
     const rebuildComboIndex = () => {
         combosByInput.clear();
+        comboRules.length = 0;
         for (const [ruleIndex, rule] of comboState.rules.entries()) {
             if (!Array.isArray(rule.input) || rule.input.length < 2 ||
                 !rule.input.every(target => typeof target === "string") ||
@@ -264,6 +338,7 @@ import comboConfig from './combos.json' with { type: 'json' };
             if (outputs.some(glyph => !glyph)) {
                 throw new Error(`Combo rule ${ruleIndex + 1} refers to an unknown output symbol.`);
             }
+            comboRules.push({ inputs, outputs });
             const key = comboKey(inputs);
             const candidates = combosByInput.get(key) || [];
             for (const glyph of outputs) {
@@ -278,7 +353,33 @@ import comboConfig from './combos.json' with { type: 'json' };
             throw new Error("Base compositions must refer to known glyph names or Unicode code points.");
         }
     };
+    const getCompletedGlyphNames = () => {
+        const completedNames = new Set();
+        const addCompletedTarget = target => {
+            const glyph = getEntryForTarget(target);
+            if (glyph && glyphsByName.has(glyph.name)) completedNames.add(glyph.name);
+        };
+        for (const target of comboState.baseGlyphs) addCompletedTarget(target);
+        for (const rule of comboState.rules) {
+            for (const target of rule.outputs) addCompletedTarget(target);
+        }
+        return completedNames;
+    };
+    const updateRandomGlyphProgress = () => {
+        const knownCount = getCompletedGlyphNames().size;
+        const remaining = glyphs.length - knownCount;
+        randomGlyphProgress.textContent =
+            `Completed: ${knownCount} / ${glyphs.length} symbols · ${remaining} remaining`;
+        randomGlyphButton.disabled = remaining === 0;
+        if (remaining === 0 && randomGlyphPreview.childElementCount === 0) {
+            randomGlyphPreview.textContent = "Every symbol has a combo or base composition.";
+        } else if (remaining > 0 &&
+            randomGlyphPreview.textContent === "Every symbol has a combo or base composition.") {
+            randomGlyphPreview.textContent = "Choose a random glyph to begin.";
+        }
+    };
     rebuildComboIndex();
+    updateRandomGlyphProgress();
 
     const getAssignedGlyphIndex = (key, layer = key.dataset.inputLayer || "normal") =>
         customAssignments.get(key.dataset.code)?.[layer];
@@ -320,6 +421,11 @@ import comboConfig from './combos.json' with { type: 'json' };
     let selectedRandomGlyph = null;
     let comboBuilderActive = false;
     let comboInputGlyphs = [];
+    const setComboBuilderActive = active => {
+        comboBuilderActive = active;
+        comboBuilder.classList.toggle("is-active", active);
+        leaveComboModeButton.hidden = !active;
+    };
     const renderRandomGlyph = glyph => {
         randomGlyphPreview.replaceChildren();
         const preview = document.createElement("span");
@@ -378,16 +484,37 @@ import comboConfig from './combos.json' with { type: 'json' };
     const showNextRandomGlyph = () => {
         comboBuilder.open = true;
         if (pendingWord.length) commitWord();
-        const availableGlyphs = selectedRandomGlyph && glyphs.length > 1
-            ? glyphs.filter(glyph => glyphIdentity(glyph) !== glyphIdentity(selectedRandomGlyph))
-            : glyphs;
+        const knownGlyphNames = getCompletedGlyphNames();
+        const untranslatedGlyphs = glyphs.filter(glyph => !knownGlyphNames.has(glyph.name));
+        const alternatives = selectedRandomGlyph
+            ? untranslatedGlyphs.filter(glyph => glyphIdentity(glyph) !== glyphIdentity(selectedRandomGlyph))
+            : untranslatedGlyphs;
+        const availableGlyphs = alternatives.length ? alternatives : untranslatedGlyphs;
+        if (!availableGlyphs.length) {
+            selectedRandomGlyph = null;
+            comboInputGlyphs = [];
+            setComboBuilderActive(false);
+            randomGlyphPreview.textContent = "Every symbol has a combo or base composition.";
+            renderComboInput();
+            comboBuilderStatus.textContent = "Every symbol already has a combo or base composition.";
+            updateRandomGlyphProgress();
+            return;
+        }
         selectedRandomGlyph = availableGlyphs[Math.floor(Math.random() * availableGlyphs.length)];
         comboInputGlyphs = [];
-        comboBuilderActive = true;
-        comboBuilder.classList.add("is-active");
+        setComboBuilderActive(true);
         renderRandomGlyph(selectedRandomGlyph);
         renderComboInput();
         comboBuilderStatus.textContent = `Selected ${selectedRandomGlyph.name}. Use the glyph keyboard to enter its combo; press Enter to save and continue.`;
+    };
+    const leaveComboMode = () => {
+        if (!comboBuilderActive) return;
+        setComboBuilderActive(false);
+        selectedRandomGlyph = null;
+        comboInputGlyphs = [];
+        randomGlyphPreview.textContent = "Choose a random glyph to begin.";
+        renderComboInput();
+        comboBuilderStatus.textContent = "Left combo mode. The unsaved draft was discarded; keyboard typing is active.";
     };
     const persistComboState = () => {
         if (!comboStorageAvailable) {
@@ -397,16 +524,19 @@ import comboConfig from './combos.json' with { type: 'json' };
         try {
             localStorage.setItem(comboStorageKey, JSON.stringify({
                 ...comboState,
-                version: 2
+                version: 5
             }));
         } catch (error) {
             comboStorageAvailable = false;
             comboBuilderStatus.textContent = `Saved for this session only: ${error.message}. Download combos.json to keep it.`;
             console.error("Could not save combo rules to local storage.", error);
+            updateRandomGlyphProgress();
             return false;
         }
+        updateRandomGlyphProgress();
         return true;
     };
+    if (upgradeSavedComboConfig) persistComboState();
     const saveRandomGlyphComposition = () => {
         if (!selectedRandomGlyph || !comboBuilderActive) {
             comboBuilderStatus.textContent = "Show a random glyph before saving a composition.";
@@ -421,8 +551,7 @@ import comboConfig from './combos.json' with { type: 'json' };
             comboState.baseGlyphs.push(selectedRandomGlyph.name);
             rebuildComboIndex();
             const saved = persistComboState();
-            comboBuilderActive = false;
-            comboBuilder.classList.remove("is-active");
+            setComboBuilderActive(false);
             renderComboManager();
             if (saved) {
                 comboBuilderStatus.textContent = `Marked ${selectedRandomGlyph.name} as a base composition. Download combos.json to update the project file.`;
@@ -458,8 +587,7 @@ import comboConfig from './combos.json' with { type: 'json' };
 
         rebuildComboIndex();
         const saved = persistComboState();
-        comboBuilderActive = false;
-        comboBuilder.classList.remove("is-active");
+        setComboBuilderActive(false);
         comboInputGlyphs = [];
         renderComboInput();
         renderComboManager();
@@ -485,7 +613,36 @@ import comboConfig from './combos.json' with { type: 'json' };
     let selectedComboIndex = 0;
     const getCurrentComboCandidates = () => {
         if (!pendingWord.length || pendingWord.some(token => !token.glyph)) return [];
-        return combosByInput.get(comboKey(pendingWord.map(token => token.glyph))) || [];
+        const candidates = new Map();
+        const visited = new Set();
+        const findCandidates = inputGlyphs => {
+            const key = comboKey(inputGlyphs);
+            if (visited.has(key)) return;
+            visited.add(key);
+
+            for (const glyph of combosByInput.get(key) || []) {
+                candidates.set(glyphIdentity(glyph), glyph);
+            }
+
+            for (const rule of comboRules) {
+                if (rule.inputs.length >= inputGlyphs.length) continue;
+                const remaining = [...inputGlyphs];
+                for (const input of rule.inputs) {
+                    const inputIndex = remaining.findIndex(glyph =>
+                        glyphIdentity(glyph) === glyphIdentity(input)
+                    );
+                    if (inputIndex < 0) break;
+                    remaining.splice(inputIndex, 1);
+                }
+                if (remaining.length !== inputGlyphs.length - rule.inputs.length) continue;
+
+                for (const outputGlyph of rule.outputs) {
+                    findCandidates([...remaining, outputGlyph]);
+                }
+            }
+        };
+        findCandidates(pendingWord.map(token => token.glyph));
+        return [...candidates.values()];
     };
     const appendGlyph = (glyph, fallback = "") => {
         const outputGlyph = document.createElement("span");
@@ -504,6 +661,12 @@ import comboConfig from './combos.json' with { type: 'json' };
 
         output.append(outputGlyph);
         output.scrollTop = output.scrollHeight;
+    };
+    const appendSpace = () => {
+        const spacer = document.createElement("span");
+        spacer.className = "output-space";
+        spacer.setAttribute("aria-hidden", "true");
+        output.append(spacer);
     };
     const renderComboChoices = candidates => {
         comboChoices.replaceChildren();
@@ -547,7 +710,10 @@ import comboConfig from './combos.json' with { type: 'json' };
     };
     const renderOutput = () => {
         output.replaceChildren();
-        for (const token of committedOutput) appendGlyph(token.glyph, token.fallback);
+        for (const token of committedOutput) {
+            if (token.space) appendSpace();
+            else appendGlyph(token.glyph, token.fallback);
+        }
 
         const candidates = getCurrentComboCandidates();
         if (candidates.length) {
@@ -780,14 +946,20 @@ import comboConfig from './combos.json' with { type: 'json' };
         selectedComboIndex = 0;
         renderOutput();
     };
-    const commitWord = () => {
-        const candidates = getCurrentComboCandidates();
-        if (candidates.length) {
-            committedOutput.push({ glyph: candidates[selectedComboIndex] });
-        } else {
-            committedOutput.push(...pendingWord);
+    const commitWord = (addSpacing = false) => {
+        if (pendingWord.length) {
+            const candidates = getCurrentComboCandidates();
+            if (candidates.length) {
+                committedOutput.push({ glyph: candidates[selectedComboIndex] });
+            } else {
+                committedOutput.push(...pendingWord);
+            }
+            pendingWord = [];
         }
-        pendingWord = [];
+        const lastToken = committedOutput[committedOutput.length - 1];
+        if (addSpacing && lastToken && !lastToken.space && lastToken.fallback !== "\n") {
+            committedOutput.push({ space: true });
+        }
         selectedComboIndex = 0;
         renderOutput();
     };
@@ -1019,9 +1191,8 @@ import comboConfig from './combos.json' with { type: 'json' };
         if (pickerPurpose === "combo-target") {
             if (!comboBuilderActive) comboInputGlyphs = [];
             selectedRandomGlyph = glyph;
-            comboBuilderActive = true;
+            setComboBuilderActive(true);
             comboBuilder.open = true;
-            comboBuilder.classList.add("is-active");
             renderRandomGlyph(glyph);
             renderComboInput();
             comboBuilderStatus.textContent = `Selected ${glyph.name}. Use the glyph keyboard to enter its combo; press Enter to save and continue.`;
@@ -1108,7 +1279,7 @@ import comboConfig from './combos.json' with { type: 'json' };
 
         key.addEventListener("click", () => {
             if (key.dataset.code === "Space") {
-                if (!comboBuilderActive) commitWord();
+                if (!comboBuilderActive) commitWord(true);
             } else if (key.dataset.code === "Tab") {
                 cycleCombo(1);
             } else if (key.dataset.code === "Backspace") {
@@ -1119,6 +1290,7 @@ import comboConfig from './combos.json' with { type: 'json' };
                     if (saveRandomGlyphComposition()) showNextRandomGlyph();
                 } else {
                     commitWord();
+                    if (committedOutput[committedOutput.length - 1]?.space) committedOutput.pop();
                     committedOutput.push({ fallback: "\n" });
                     renderOutput();
                 }
@@ -1169,8 +1341,56 @@ import comboConfig from './combos.json' with { type: 'json' };
     });
     randomGlyphButton.addEventListener("click", showNextRandomGlyph);
     chooseComboTargetButton.addEventListener("click", openComboTargetPicker);
+    leaveComboModeButton.addEventListener("click", leaveComboMode);
     saveComboButton.addEventListener("click", saveRandomGlyphComposition);
     downloadCombosButton.addEventListener("click", downloadComboConfig);
+    importCombosButton.addEventListener("click", () => comboImportFile.click());
+    comboImportFile.addEventListener("change", async () => {
+        const file = comboImportFile.files?.[0];
+        if (!file) return;
+
+        try {
+            const importedConfig = JSON.parse(await file.text());
+            const merged = mergeComboConfigs(comboState, importedConfig);
+            const previousResultCount = comboState.rules.reduce(
+                (count, rule) => count + rule.outputs.length,
+                0
+            );
+            const mergedResultCount = merged.rules.reduce(
+                (count, rule) => count + rule.outputs.length,
+                0
+            );
+            const addedRules = merged.rules.length - comboState.rules.length;
+            const addedResults = mergedResultCount - previousResultCount;
+            const addedBaseGlyphs = merged.baseGlyphs.length - comboState.baseGlyphs.length;
+
+            if (!addedRules && !addedResults && !addedBaseGlyphs) {
+                comboImportStatus.textContent =
+                    `No new combos in ${file.name}; your existing combos were left unchanged.`;
+                return;
+            }
+
+            comboState = merged;
+            rebuildComboIndex();
+            const saved = persistComboState();
+            renderOutput();
+            renderComboManager();
+            const comboLabel = addedRules === 1 ? "combo" : "combos";
+            const resultLabel = addedResults === 1 ? "result" : "results";
+            const baseLabel = addedBaseGlyphs === 1 ? "base composition" : "base compositions";
+            const summary =
+                `Merged ${file.name}: added ${addedRules} ${comboLabel}, ${addedResults} ${resultLabel}, ` +
+                `and ${addedBaseGlyphs} ${baseLabel}. Existing combos were preserved.`;
+            comboImportStatus.textContent = saved
+                ? summary
+                : `${summary} The merge is available this session but could not be saved to browser storage.`;
+        } catch (error) {
+            comboImportStatus.textContent = `Could not merge ${file.name}: ${error.message}`;
+            console.error("Could not import combo file.", error);
+        } finally {
+            comboImportFile.value = "";
+        }
+    });
     exportKeyLayoutButton.addEventListener("click", downloadKeyLayout);
     comboManagerButton.addEventListener("click", () => {
         comboManager.hidden = !comboManager.hidden;
@@ -1258,13 +1478,14 @@ import comboConfig from './combos.json' with { type: 'json' };
 
         if (key.dataset.code === "Space") {
             event.preventDefault();
-            commitWord();
+            commitWord(true);
         } else if (key.dataset.code === "Backspace") {
             event.preventDefault();
             handleBackspace();
         } else if (key.dataset.code === "Enter") {
             event.preventDefault();
             commitWord();
+            if (committedOutput[committedOutput.length - 1]?.space) committedOutput.pop();
             committedOutput.push({ fallback: "\n" });
             renderOutput();
         } else if (assignedIndex !== undefined) {

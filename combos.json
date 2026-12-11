@@ -105,7 +105,1337 @@
             "outputs": [
                 "war"
             ]
+        },
+        {
+            "input": [
+                "word",
+                "word"
+            ],
+            "outputs": [
+                "sentence"
+            ]
+        },
+        {
+            "input": [
+                "late",
+                "person"
+            ],
+            "outputs": [
+                "deadman"
+            ]
+        },
+        {
+            "input": [
+                "head",
+                "ht",
+                "word"
+            ],
+            "outputs": [
+                "read"
+            ]
+        },
+        {
+            "input": [
+                "head",
+                "ht"
+            ],
+            "outputs": [
+                "eye"
+            ]
+        },
+        {
+            "input": [
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e1"
+            ]
+        },
+        {
+            "input": [
+                "elec",
+                "anti",
+                "amount"
+            ],
+            "outputs": [
+                "resistance"
+            ]
+        },
+        {
+            "input": [
+                "nose",
+                "in"
+            ],
+            "outputs": [
+                "drain"
+            ]
+        },
+        {
+            "input": [
+                "hand",
+                "hand"
+            ],
+            "outputs": [
+                "help"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "symbol",
+                "yes",
+                "symbol"
+            ],
+            "outputs": [
+                "novel"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "symbol",
+                "place",
+                "symbol"
+            ],
+            "outputs": [
+                "chapter"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "head",
+                "person"
+            ],
+            "outputs": [
+                "honestperson"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "ht",
+                "weed"
+            ],
+            "outputs": [
+                "string"
+            ]
+        },
+        {
+            "input": [
+                "up",
+                "hand"
+            ],
+            "outputs": [
+                "rise"
+            ]
+        },
+        {
+            "input": [
+                "ht",
+                "ht"
+            ],
+            "outputs": [
+                "ht2"
+            ]
+        },
+        {
+            "input": [
+                "head",
+                "sky",
+                "god"
+            ],
+            "outputs": [
+                "lovely"
+            ]
+        },
+        {
+            "input": [
+                "small",
+                "place",
+                "person",
+                "person"
+            ],
+            "outputs": [
+                "village"
+            ]
+        },
+        {
+            "input": [
+                "object",
+                "amount",
+                "1"
+            ],
+            "outputs": [
+                "kg-2"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "join",
+                "amount"
+            ],
+            "outputs": [
+                "cos"
+            ]
+        },
+        {
+            "input": [
+                "anti",
+                "weapon"
+            ],
+            "outputs": [
+                "defend"
+            ]
+        },
+        {
+            "input": [
+                "hand",
+                "weapon",
+                "positive"
+            ],
+            "outputs": [
+                "based"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "water",
+                "pit",
+                "earth"
+            ],
+            "outputs": [
+                "trench"
+            ]
+        },
+        {
+            "input": [
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e1"
+            ]
+        },
+        {
+            "input": [
+                "1",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e2"
+            ]
+        },
+        {
+            "input": [
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e3"
+            ]
+        },
+        {
+            "input": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e4"
+            ]
+        },
+        {
+            "input": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e5"
+            ]
+        },
+        {
+            "input": [
+                "2",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e2"
+            ]
+        },
+        {
+            "input": [
+                "2",
+                "2",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e3"
+            ]
+        },
+        {
+            "input": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e4"
+            ]
+        },
+        {
+            "input": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e5"
+            ]
+        },
+        {
+            "input": [
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e1"
+            ]
+        },
+        {
+            "input": [
+                "3",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e2"
+            ]
+        },
+        {
+            "input": [
+                "3",
+                "3",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e3"
+            ]
+        },
+        {
+            "input": [
+                "3",
+                "3",
+                "3",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e4"
+            ]
+        },
+        {
+            "input": [
+                "3",
+                "3",
+                "3",
+                "3",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e5"
+            ]
+        },
+        {
+            "input": [
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e1"
+            ]
+        },
+        {
+            "input": [
+                "4",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e2"
+            ]
+        },
+        {
+            "input": [
+                "4",
+                "4",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e3"
+            ]
+        },
+        {
+            "input": [
+                "4",
+                "4",
+                "4",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e4"
+            ]
+        },
+        {
+            "input": [
+                "4",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e5"
+            ]
+        },
+        {
+            "input": [
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e1"
+            ]
+        },
+        {
+            "input": [
+                "5",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e2"
+            ]
+        },
+        {
+            "input": [
+                "5",
+                "5",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e3"
+            ]
+        },
+        {
+            "input": [
+                "5",
+                "5",
+                "5",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e4"
+            ]
+        },
+        {
+            "input": [
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e5"
+            ]
+        },
+        {
+            "input": [
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e1"
+            ]
+        },
+        {
+            "input": [
+                "6",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e2"
+            ]
+        },
+        {
+            "input": [
+                "6",
+                "6",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e3"
+            ]
+        },
+        {
+            "input": [
+                "6",
+                "6",
+                "6",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e4"
+            ]
+        },
+        {
+            "input": [
+                "6",
+                "6",
+                "6",
+                "6",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e5"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e-1"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "1",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e-2"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e-3"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e-4"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "outputs": [
+                "1e-5"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e-1"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "2",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e-2"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "2",
+                "2",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e-3"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e-4"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2"
+            ],
+            "outputs": [
+                "2e-5"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e-1"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "3",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e-2"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "3",
+                "3",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e-3"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "3",
+                "3",
+                "3",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e-4"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "3",
+                "3",
+                "3",
+                "3",
+                "3",
+                "3"
+            ],
+            "outputs": [
+                "3e-5"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e-1"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "4",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e-2"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "4",
+                "4",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e-3"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e-4"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4"
+            ],
+            "outputs": [
+                "4e-5"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e-1"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "5",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e-2"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "5",
+                "5",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e-3"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e-4"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5"
+            ],
+            "outputs": [
+                "5e-5"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e-1"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "6",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e-2"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "6",
+                "6",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e-3"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "6",
+                "6",
+                "6",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e-4"
+            ]
+        },
+        {
+            "input": [
+                "negative",
+                "6",
+                "6",
+                "6",
+                "6",
+                "6",
+                "6"
+            ],
+            "outputs": [
+                "6e-5"
+            ]
+        },
+        {
+            "input": [
+                "1",
+                "1",
+                "4"
+            ],
+            "outputs": [
+                "n11"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "fish",
+                "game"
+            ],
+            "outputs": [
+                "prize"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "same"
+            ],
+            "outputs": [
+                "noperfect"
+            ]
+        },
+        {
+            "input": [
+                "group",
+                "weapon",
+                "person"
+            ],
+            "outputs": [
+                "army"
+            ]
+        },
+        {
+            "input": [
+                "water",
+                "ice"
+            ],
+            "outputs": [
+                "icewater"
+            ]
+        },
+        {
+            "input": [
+                "positive",
+                "object"
+            ],
+            "outputs": [
+                "bonus"
+            ]
+        },
+        {
+            "input": [
+                "direction",
+                "from"
+            ],
+            "outputs": [
+                "east"
+            ]
+        },
+        {
+            "input": [
+                "small",
+                "weed"
+            ],
+            "outputs": [
+                "seedling"
+            ]
+        },
+        {
+            "input": [
+                "anti",
+                "deadfish",
+                "head"
+            ],
+            "outputs": [
+                "cure"
+            ]
+        },
+        {
+            "input": [
+                "up",
+                "up"
+            ],
+            "outputs": [
+                "superior"
+            ]
+        },
+        {
+            "input": [
+                "group",
+                "object"
+            ],
+            "outputs": [
+                "part"
+            ]
+        },
+        {
+            "input": [
+                "amount",
+                "up"
+            ],
+            "outputs": [
+                "height"
+            ]
+        },
+        {
+            "input": [
+                "right",
+                "word"
+            ],
+            "outputs": [
+                "nextword"
+            ]
+        },
+        {
+            "input": [
+                "hand",
+                "anti",
+                "object"
+            ],
+            "outputs": [
+                "gift"
+            ]
+        },
+        {
+            "input": [
+                "elec",
+                "to"
+            ],
+            "outputs": [
+                "elecitem"
+            ]
+        },
+        {
+            "input": [
+                "sky",
+                "hand",
+                "anti"
+            ],
+            "outputs": [
+                "t1df"
+            ]
+        },
+        {
+            "input": [
+                "air",
+                "warm",
+                "amount"
+            ],
+            "outputs": [
+                "boilpoint"
+            ]
+        },
+        {
+            "input": [
+                "gender",
+                "shell"
+            ],
+            "outputs": [
+                "virgin"
+            ]
+        },
+        {
+            "input": [
+                "head",
+                "word"
+            ],
+            "outputs": [
+                "genre"
+            ]
+        },
+        {
+            "input": [
+                "nose",
+                "hand"
+            ],
+            "outputs": [
+                "sex"
+            ]
+        },
+        {
+            "input": [
+                "do",
+                "yes",
+                "symbol"
+            ],
+            "outputs": [
+                "show"
+            ]
+        },
+        {
+            "input": [
+                "anti",
+                "change",
+                "head"
+            ],
+            "outputs": [
+                "reply"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "group"
+            ],
+            "outputs": [
+                "each"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "deadfish",
+                "head",
+                "anti"
+            ],
+            "outputs": [
+                "hospital"
+            ]
+        },
+        {
+            "input": [
+                "direction",
+                "no",
+                "hand"
+            ],
+            "outputs": [
+                "undo"
+            ]
+        },
+        {
+            "input": [
+                "wave",
+                "from"
+            ],
+            "outputs": [
+                "wind"
+            ]
+        },
+        {
+            "input": [
+                "person",
+                "6"
+            ],
+            "outputs": [
+                "p6"
+            ]
+        },
+        {
+            "input": [
+                "same",
+                "gender",
+                "ness"
+            ],
+            "outputs": [
+                "sister"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "object",
+                "place"
+            ],
+            "outputs": [
+                "fake"
+            ]
+        },
+        {
+            "input": [
+                "sky",
+                "loop"
+            ],
+            "outputs": [
+                "star"
+            ]
+        },
+        {
+            "input": [
+                "nose",
+                "in",
+                "no"
+            ],
+            "outputs": [
+                "squirt"
+            ]
+        },
+        {
+            "input": [
+                "same",
+                "game"
+            ],
+            "outputs": [
+                "tie"
+            ]
+        },
+        {
+            "input": [
+                "change",
+                "small"
+            ],
+            "outputs": [
+                "log"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "same",
+                "air"
+            ],
+            "outputs": [
+                "N"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "symbol",
+                "object"
+            ],
+            "outputs": [
+                "concrete"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "weed"
+            ],
+            "outputs": [
+                "farm"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "light"
+            ],
+            "outputs": [
+                "dark"
+            ]
+        },
+        {
+            "input": [
+                "item",
+                "yes",
+                "hand"
+            ],
+            "outputs": [
+                "function"
+            ]
+        },
+        {
+            "input": [
+                "hand",
+                "in",
+                "person"
+            ],
+            "outputs": [
+                "guest"
+            ]
+        },
+        {
+            "input": [
+                "god",
+                "person"
+            ],
+            "outputs": [
+                "prophet"
+            ]
+        },
+        {
+            "input": [
+                "change",
+                "join"
+            ],
+            "outputs": [
+                "multiply"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "amount",
+                "1"
+            ],
+            "outputs": [
+                "x"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "game",
+                "person"
+            ],
+            "outputs": [
+                "loser"
+            ]
+        },
+        {
+            "input": [
+                "water",
+                "metal"
+            ],
+            "outputs": [
+                "Hg"
+            ]
+        },
+        {
+            "input": [
+                "head",
+                "loop",
+                "think"
+            ],
+            "outputs": [
+                "love"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "head",
+                "ht"
+            ],
+            "outputs": [
+                "eyesight"
+            ]
         }
     ],
-    "baseGlyphs": []
+    "baseGlyphs": [
+        "6",
+        "time",
+        "side",
+        "unchange",
+        "no",
+        "from"
+    ]
 }
