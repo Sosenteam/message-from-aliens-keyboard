@@ -1428,6 +1428,732 @@
             "outputs": [
                 "eyesight"
             ]
+        },
+        {
+            "input": [
+                "hand",
+                "1"
+            ],
+            "outputs": [
+                "try"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "symbol",
+                "head"
+            ],
+            "outputs": [
+                "beautiful"
+            ]
+        },
+        {
+            "input": [
+                "amount",
+                "game"
+            ],
+            "outputs": [
+                "score"
+            ]
+        },
+        {
+            "input": [
+                "anti",
+                "object",
+                "to"
+            ],
+            "outputs": [
+                "victim"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "no",
+                "think"
+            ],
+            "outputs": [
+                "why"
+            ]
+        },
+        {
+            "input": [
+                "cold",
+                "direction"
+            ],
+            "outputs": [
+                "colddir"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "weapon",
+                "anti"
+            ],
+            "outputs": [
+                "fort"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "head",
+                "1"
+            ],
+            "outputs": [
+                "misunderstand"
+            ]
+        },
+        {
+            "input": [
+                "head",
+                "loop"
+            ],
+            "outputs": [
+                "heart"
+            ]
+        },
+        {
+            "input": [
+                "early",
+                "early",
+                "early"
+            ],
+            "outputs": [
+                "past"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "loop",
+                "shell",
+                "de",
+                "symbol",
+                "ht",
+                "4"
+            ],
+            "outputs": [
+                "dice"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "place",
+                "person"
+            ],
+            "outputs": [
+                "guard"
+            ]
+        },
+        {
+            "input": [
+                "word",
+                "symbol",
+                "ht"
+            ],
+            "outputs": [
+                "wordline"
+            ]
+        },
+        {
+            "input": [
+                "loop",
+                "time"
+            ],
+            "outputs": [
+                "period"
+            ]
+        },
+        {
+            "input": [
+                "anti",
+                "object",
+                "from"
+            ],
+            "outputs": [
+                "monster"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "ht",
+                "place",
+                "hand"
+            ],
+            "outputs": [
+                "track"
+            ]
+        },
+        {
+            "input": [
+                "1",
+                "de"
+            ],
+            "outputs": [
+                "major"
+            ]
+        },
+        {
+            "input": [
+                "hand",
+                "change",
+                "2",
+                "to"
+            ],
+            "outputs": [
+                "sell"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "direction",
+                "hand"
+            ],
+            "outputs": [
+                "government"
+            ]
+        },
+        {
+            "input": [
+                "xx",
+                "change"
+            ],
+            "outputs": [
+                "xchange"
+            ]
+        },
+        {
+            "input": [
+                "fire",
+                "water"
+            ],
+            "outputs": [
+                "oil"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "hand",
+                "symbol",
+                "amount"
+            ],
+            "outputs": [
+                "irrational"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "head",
+                "ht",
+                "object"
+            ],
+            "outputs": [
+                "ignore"
+            ]
+        },
+        {
+            "input": [
+                "loop",
+                "loop",
+                "loop"
+            ],
+            "outputs": [
+                "loop3"
+            ]
+        },
+        {
+            "input": [
+                "mouth",
+                "spike"
+            ],
+            "outputs": [
+                "teeth"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "change"
+            ],
+            "outputs": [
+                "variant"
+            ]
+        },
+        {
+            "input": [
+                "air",
+                "de"
+            ],
+            "outputs": [
+                "gas"
+            ]
+        },
+        {
+            "input": [
+                "warm",
+                "mouth"
+            ],
+            "outputs": [
+                "fried"
+            ]
+        },
+        {
+            "input": [
+                "in",
+                "water",
+                "place"
+            ],
+            "outputs": [
+                "deepwater"
+            ]
+        },
+        {
+            "input": [
+                "hot",
+                "direction"
+            ],
+            "outputs": [
+                "hotdir"
+            ]
+        },
+        {
+            "input": [
+                "late",
+                "object"
+            ],
+            "outputs": [
+                "new"
+            ]
+        },
+        {
+            "input": [
+                "from",
+                "hand",
+                "positive",
+                "scale"
+            ],
+            "outputs": [
+                "oxidant"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "spike"
+            ],
+            "outputs": [
+                "smooth"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "no",
+                "time"
+            ],
+            "outputs": [
+                "when"
+            ]
+        },
+        {
+            "input": [
+                "earth",
+                "de"
+            ],
+            "outputs": [
+                "solid"
+            ]
+        },
+        {
+            "input": [
+                "head",
+                "change",
+                "from"
+            ],
+            "outputs": [
+                "talker"
+            ]
+        },
+        {
+            "input": [
+                "elec",
+                "do",
+                "amount"
+            ],
+            "outputs": [
+                "eenergy"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "no",
+                "anti"
+            ],
+            "outputs": [
+                "answer"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "group",
+                "object"
+            ],
+            "outputs": [
+                "sector"
+            ]
+        },
+        {
+            "input": [
+                "pit",
+                "earth"
+            ],
+            "outputs": [
+                "cave"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "yes",
+                "water",
+                "no",
+                "water"
+            ],
+            "outputs": [
+                "rivertosea"
+            ]
+        },
+        {
+            "input": [
+                "think",
+                "ness",
+                "hand"
+            ],
+            "outputs": [
+                "explain"
+            ]
+        },
+        {
+            "input": [
+                "eq",
+                "shell",
+                "change",
+                "2"
+            ],
+            "outputs": [
+                "cost"
+            ]
+        },
+        {
+            "input": [
+                "elec",
+                "symbol",
+                "ht"
+            ],
+            "outputs": [
+                "currentline"
+            ]
+        },
+        {
+            "input": [
+                "head",
+                "ness"
+            ],
+            "outputs": [
+                "womb"
+            ]
+        },
+        {
+            "input": [
+                "1",
+                "1",
+                "3"
+            ],
+            "outputs": [
+                "n10"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "light",
+                "no",
+                "light"
+            ],
+            "outputs": [
+                "twilight"
+            ]
+        },
+        {
+            "input": [
+                "sky",
+                "sky",
+                "sky",
+                "sky",
+                "person"
+            ],
+            "outputs": [
+                "astronaut"
+            ]
+        },
+        {
+            "input": [
+                "shell",
+                "change",
+                "2",
+                "amount"
+            ],
+            "outputs": [
+                "price"
+            ]
+        },
+        {
+            "input": [
+                "no",
+                "wave",
+                "symbol",
+                "surface"
+            ],
+            "outputs": [
+                "flatplane"
+            ]
+        },
+        {
+            "input": [
+                "deadfish",
+                "hand"
+            ],
+            "outputs": [
+                "hunt"
+            ]
+        },
+        {
+            "input": [
+                "join",
+                "hand"
+            ],
+            "outputs": [
+                "attract"
+            ]
+        },
+        {
+            "input": [
+                "word",
+                "word",
+                "change",
+                "amount"
+            ],
+            "outputs": [
+                "func"
+            ]
+        },
+        {
+            "input": [
+                "object",
+                "symbol",
+                "ht"
+            ],
+            "outputs": [
+                "sequence"
+            ]
+        },
+        {
+            "input": [
+                "elec",
+                "group",
+                "amount",
+                "1"
+            ],
+            "outputs": [
+                "f"
+            ]
+        },
+        {
+            "input": [
+                "big",
+                "big",
+                "person"
+            ],
+            "outputs": [
+                "ancestor"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "loop",
+                "shell",
+                "amount",
+                "yes",
+                "think"
+            ],
+            "outputs": [
+                "probability"
+            ]
+        },
+        {
+            "input": [
+                "word",
+                "yes",
+                "symbol"
+            ],
+            "outputs": [
+                "poem"
+            ]
+        },
+        {
+            "input": [
+                "object",
+                "hand",
+                "to"
+            ],
+            "outputs": [
+                "creation"
+            ]
+        },
+        {
+            "input": [
+                "in",
+                "fish"
+            ],
+            "outputs": [
+                "meat"
+            ]
+        },
+        {
+            "input": [
+                "hand",
+                "water",
+                "weed"
+            ],
+            "outputs": [
+                "kelptaste"
+            ]
+        },
+        {
+            "input": [
+                "up",
+                "person"
+            ],
+            "outputs": [
+                "leader"
+            ]
+        },
+        {
+            "input": [
+                "sky",
+                "god",
+                "metal"
+            ],
+            "outputs": [
+                "Cu"
+            ]
+        },
+        {
+            "input": [
+                "tree",
+                "weed"
+            ],
+            "outputs": [
+                "leaf"
+            ]
+        },
+        {
+            "input": [
+                "de",
+                "hand"
+            ],
+            "outputs": [
+                "have"
+            ]
+        },
+        {
+            "input": [
+                "small",
+                "surface",
+                "de"
+            ],
+            "outputs": [
+                "infrablue"
+            ]
+        },
+        {
+            "input": [
+                "yes",
+                "spike"
+            ],
+            "outputs": [
+                "tough"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "no"
+            ],
+            "outputs": [
+                "halfscreen"
+            ]
+        },
+        {
+            "input": [
+                "place",
+                "shell",
+                "change",
+                "2"
+            ],
+            "outputs": [
+                "bank"
+            ]
+        },
+        {
+            "input": [
+                "xx",
+                "xx",
+                "xx",
+                "xx"
+            ],
+            "outputs": [
+                "xxxxx"
+            ]
+        },
+        {
+            "input": [
+                "sky",
+                "object"
+            ],
+            "outputs": [
+                "skyobject"
+            ]
+        },
+        {
+            "input": [
+                "symbol",
+                "loop",
+                "amount"
+            ],
+            "outputs": [
+                "pi"
+            ]
+        },
+        {
+            "input": [
+                "time",
+                "wave"
+            ],
+            "outputs": [
+                "frequence"
+            ]
         }
     ],
     "baseGlyphs": [
@@ -1436,6 +2162,15 @@
         "side",
         "unchange",
         "no",
-        "from"
+        "from",
+        "change",
+        "this",
+        "light",
+        "insect",
+        "eq",
+        "bird",
+        "fin",
+        "alien",
+        "place"
     ]
 }
